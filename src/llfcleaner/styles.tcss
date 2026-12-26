@@ -1,0 +1,14 @@
+Screen { background: $background; }
+#scan-controls, #view-controls { height: auto; margin: 1 2 0 2; }
+#directory, #filter { width: 1fr; }
+#min-size { width: 18; margin: 0 1; }
+#sort { width: 24; margin-left: 1; }
+#disk, #exclusions, #path, #selected, #status { height: auto; margin: 0 2; }
+#disk { margin-top: 1; }
+#disk-bar { margin: 0 2; height: 1; }
+#loading { height: 3; }
+#files { height: 1fr; margin: 1 2; min-height: 3; }
+#status { max-height: 5; overflow-y: auto; color: $text-muted; }
+#selected { color: $accent; }
+#actions { height: auto; margin: 1 2; }
+#actions Button { margin-right: 1; }

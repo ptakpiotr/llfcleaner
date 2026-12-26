@@ -1,0 +1,36 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Verify release version
+        run: |
+          uv run --no-project --python 3.12 python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+          version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          namespace = {}
+          exec(Path("src/llfcleaner/__init__.py").read_text(), namespace)
+          if os.environ["GITHUB_REF_NAME"] != f"v{version}" or namespace["__version__"] != version:
+              raise SystemExit("Release tag and package versions must match")
+          PY
+      - run: uv sync --locked
+      - run: uv run --locked pytest
+      - run: uv build
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          fail_on_unmatched_files: true
+          generate_release_notes: true

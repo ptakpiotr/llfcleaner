@@ -1,0 +1,32 @@
+[project]
+name = "llfcleaner"
+version = "0.1.0"
+description = "Linux-native large file scanner and safe terminal cleaner"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8.2.8,<9",
+    "toon-format>=1.2.0,<2",
+]
+
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = ["Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3"]
+
+[project.scripts]
+llfcleaner = "llfcleaner.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.10"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0,<10", "pytest-asyncio>=1,<2"]
+
+[tool.uv.build-backend]
+source-include = ["tests/**", "skills/**", "examples/**", "CHANGELOG.md", "uv.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

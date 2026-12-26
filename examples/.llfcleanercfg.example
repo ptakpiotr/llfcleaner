@@ -1,0 +1,7 @@
+# Copy to ~/.llfcleanercfg or .llfcleanercfg in the directory you scan.
+# Paths are literal, not glob patterns. Relative paths use this file's directory.
+~/Documents
+~/Projects
+~/Downloads/important backup.tar.gz
+/var/lib
+/mnt/example-backup
